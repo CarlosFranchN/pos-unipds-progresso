@@ -188,7 +188,6 @@ async function checkRequirements() {
     return returnResults();
 
 }
-
 (async function main() {
     elements.year.textContent = new Date().getFullYear();
 
@@ -199,24 +198,25 @@ async function checkRequirements() {
         return;
     }
 
-    const params = await LanguageModel.params();
-    console.log('Language Model Params:', params);
-    /*
-    defaultTemperature: 1
-    defaultTopK:3
-    maxTemperature:2
-    maxTopK:128
-    */
+    // Limites e padrões oficiais do Gemini Nano
+    const defaultParams = {
+        defaultTemperature: 1.0,
+        maxTemperature: 2.0,
+        defaultTopK: 3,
+        maxTopK: 128
+    };
 
-    elements.topK.max = params.maxTopK;
+    // Configura os sliders da interface
     elements.topK.min = 1;
-    elements.topK.value = params.defaultTopK;
-    elements.topKValue.textContent = params.defaultTopK;
+    elements.topK.max = defaultParams.maxTopK;
+    elements.topK.value = defaultParams.defaultTopK;
+    elements.topKValue.textContent = defaultParams.defaultTopK;
 
-    elements.temperatureValue.textContent = params.defaultTemperature;
-    elements.temperature.max = params.maxTemperature;
     elements.temperature.min = 0;
-    elements.temperature.value = params.defaultTemperature;
-    return setupEventListeners()
-})();
+    elements.temperature.max = defaultParams.maxTemperature;
+    elements.temperature.step = 0.1; // Adicione step para permitir decimais
+    elements.temperature.value = defaultParams.defaultTemperature;
+    elements.temperatureValue.textContent = defaultParams.defaultTemperature;
 
+    return setupEventListeners();
+})();

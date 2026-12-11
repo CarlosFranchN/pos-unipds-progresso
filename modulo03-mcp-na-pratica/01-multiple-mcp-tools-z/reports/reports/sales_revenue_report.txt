@@ -1,0 +1,17 @@
+Total Revenue Report
+====================
+
+Source file: sales.csv
+Database: sales_db.sales
+Records: 8
+
+Total Revenue: 71.33
+
+Breakdown:
+- shampoo:    10.99 x 1 = 10.99
+- soap:        5.49 x 1 =  5.49
+- toothpaste:  3.99 x 1 =  3.99
+- rice:       22.90 x 1 = 22.90
+- beans:       6.99 x 4 = 27.96
+
+Sum: 10.99 + 5.49 + 3.99 + 22.90 + 27.96 = 71.33
