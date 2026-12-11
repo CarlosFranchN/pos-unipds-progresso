@@ -45,16 +45,25 @@ export class FormController {
             return;
         }
 
-        // Get parameters from form
+        // 1. Inicializa o serviço de tradução dentro do gesto de clique
+        try {
+            if (!this.translationService.isReady) {
+                this.view.setOutput('Baixando/Inicializando tradutor...');
+                await this.translationService.initialize();
+            }
+        } catch (error) {
+            console.error('Erro ao inicializar tradução:', error);
+            this.view.setOutput(`Aviso: Tradutor indisponível (${error.message}). A resposta será em inglês.`);
+        }
+
         const temperature = this.view.getTemperature();
         const topK = this.view.getTopK();
         const file = this.view.getFile();
+        console.log('Arquivo selecionado:', file ? file.name : 'Nenhum arquivo');
 
         console.log('Using parameters:', { temperature, topK });
 
-        // Change button to stop mode
         this.toggleButton(true);
-
         this.view.setOutput('Processing your question...');
 
         try {
@@ -77,8 +86,8 @@ export class FormController {
                 this.view.setOutput(fullResponse);
             }
 
-            // Translate the full response to Portuguese
-            if (fullResponse && !this.aiService.isAborted()) {
+            // Traduz a resposta se o serviço estiver pronto
+            if (fullResponse && !this.aiService.isAborted() && this.translationService.isReady) {
                 this.view.setOutput('Traduzindo resposta...');
                 const translatedResponse = await this.translationService.translateToPortuguese(fullResponse);
                 this.view.setOutput(translatedResponse);

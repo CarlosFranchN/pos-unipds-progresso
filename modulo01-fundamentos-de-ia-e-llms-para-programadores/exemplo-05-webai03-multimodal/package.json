@@ -11,5 +11,8 @@
   "description": "",
   "devDependencies": {
     "http-server": "^14.1.1"
+  },
+  "dependencies": {
+    "@types/dom-chromium-ai": "^0.0.17"
   }
 }

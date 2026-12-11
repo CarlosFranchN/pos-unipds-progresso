@@ -1,0 +1,33 @@
+Product Categorization Report
+============================
+
+Data Source: data.csv
+Total Products: 8
+
+Categories Identified:
+----------------------
+
+1. HYGIENE (3 products)
+   - shampoo: $10.99
+   - soap: $5.49
+   - toothpaste: $3.99
+   Subtotal: $20.47
+
+2. FOOD (5 products)
+   - rice: $22.90
+   - beans: $6.99 (x4 entries)
+   Subtotal: $50.86
+
+Summary:
+--------
+- Total Categories: 2
+- Total Products: 8
+- Total Value: $71.33
+
+Category Distribution:
+- Hygiene: 37.5% (3/8 products)
+- Food: 62.5% (5/8 products)
+
+Note: The categorization was based on product names:
+- Hygiene products: shampoo, soap, toothpaste
+- Food products: rice, beans

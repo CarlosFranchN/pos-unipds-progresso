@@ -1,0 +1,17 @@
+Total Revenue Report
+===================
+
+Data Source: sales.csv
+Collection: sales_db.sales
+Number of Records: 8
+
+Calculation:
+- shampoo: $10.99
+- soap: $5.49
+- toothpaste: $3.99
+- rice: $22.90
+- beans: $6.99 x 4 = $27.96
+
+Total Revenue: $71.33
+
+Query used: Aggregation pipeline with $group and $sum operators converting price strings to doubles.
